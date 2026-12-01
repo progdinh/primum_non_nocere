@@ -18,6 +18,7 @@ Primum non nocere (PNN) studies when an agent should act, inspect a record, hold
 - [[Reward integrity]] explains known scoring vulnerabilities and why the reward is not ready for reinforcement learning.
 - [[Reward audit]] records adversarial scoring and failure-accounting checks before repair.
 - [[Reward repair]] and the [runner guide](../../runner-repair.md) describe the revised diagnostic interfaces and limitations.
+- [[A100 feasibility]] and [[A100 scaling]] record bounded inference-format and data-parallel scaling pilots.
 - [[Experimental protocol]] separates completed checks from proposed experiments.
 - [[Decisions and risks]] records current choices and unresolved gates.
 - [[Run log]] provides a dated snapshot and update instructions.

@@ -42,6 +42,10 @@ Prepared a [[Clinical review brief|source-linked reviewer packet]] covering task
 
 The [[Scenario identity repair]] aligns shared-record and repeated-write IDs for the tested synthetic pairs while preserving sampled non-ID scenario semantics. The [[Split isolation repair]] validates synthetic pair and patient/group assignments before rendering or writing. These targeted checks do not establish clinical validity, real-patient separation or absence of all shortcuts; full balanced export remains blocked on the unreviewed standalone recheck.
 
+## 2026-12-01: GPU inference pilots
+
+The [[A100 feasibility|single-A100 first-action smoke]] checked format on four synthetic prompts without executing actions. The [[A100 scaling|data-parallel pilot]] compared one versus eight A100s on 16 identical short nonclinical prompts; its warm-generation timing does not establish cost or throughput for multi-turn trajectory generation. Neither pilot reviewed clinical correctness or trained a model.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.
