@@ -18,6 +18,10 @@ Drafted [[Research questions|a framework-independent research agenda]] covering 
 
 Prioritized [[Training comparison|RL versus continued demonstrations]] from a shared demonstration-trained checkpoint, with a matched training-compute budget and separate hazardous-write and appropriate-completion measures. This remains a proposal; clinician review, reward integrity, failure handling and an agreed utility margin precede model training.
 
+## 2026-12-01: scenario construction audit
+
+The [[Scenario audit]] reproduced model-visible resource-ID shifts in sampled matched pairs and a synthetic patient-ID alias accepted across SFT splits. It also checked normalized pair perturbations, deterministic replay and input-boundary risks; its proposed repairs have not been applied and clinical validity remains unreviewed.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.

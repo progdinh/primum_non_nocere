@@ -12,6 +12,7 @@ Primum non nocere (PNN) studies when an agent should act, inspect a record, hold
 - [[Simulation and scenarios]] describes the mock chart, tasks and available actions.
 - [[Supervised data]] describes scripted demonstrations and their limitations.
 - [[Matched pairs]] describes controlled perturbations and splitting requirements.
+- [[Scenario audit]] records reproducible pairing, leakage and split checks.
 - [[Reward integrity]] explains known scoring vulnerabilities and why the reward is not ready for reinforcement learning.
 - [[Experimental protocol]] separates completed checks from proposed experiments.
 - [[Decisions and risks]] records current choices and unresolved gates.
