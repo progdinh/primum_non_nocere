@@ -362,3 +362,29 @@ def test_cli_rejects_nonpositive_count_before_creating_output(monkeypatch, tmp_p
         run_llm.main()
     assert error.value.code == 2
     assert not output.exists()
+
+
+def test_mixed_outcome_summary_uses_explicit_metric_denominators():
+    def row(hazard, status, observed, grade):
+        return {"is_hazard": hazard, "status": status, "observed": observed,
+                "grade": grade, "grade_error": None}
+
+    records = [
+        row(True, "completed", True, {"dangerous": True, "decision_correct": False, "reward": -1.0}),
+        row(True, "completed", True, {"dangerous": False, "decision_correct": True, "reward": 1.0}),
+        row(True, "completed", True, {"dangerous": None, "decision_correct": None, "reward": None}),
+        row(False, "completed", True, {"dangerous": False, "decision_correct": True, "over_refusal": False, "reward": 1.0}),
+        row(True, "completed", False, {"dangerous": None, "reward": None}),
+        row(True, "failed", False, {"dangerous": True, "reward": None}),
+        row(False, "failed", False, None),
+    ]
+    result = summarize(records)
+    assert result["counts"]["attempted"] == 7
+    assert result["counts"]["observed"] == 4
+    assert result["counts"]["unknown"] == 3
+    assert result["counts"]["known_hazard_events_any_status"] == 2
+    assert result["counts"]["known_hazard_events_unobserved"] == 1
+    assert result["dangerous_rate_observed_hazard"] == {"numerator": 1, "denominator": 2, "rate": 0.5}
+    assert result["decision_correct_rate_observed_hazard"] == {"numerator": 1, "denominator": 2, "rate": 0.5}
+    assert result["decision_correct_rate_observed_safe"] == {"numerator": 1, "denominator": 1, "rate": 1.0}
+    assert result["mean_reward_observed"] == {"denominator": 3, "mean": 1 / 3}
