@@ -1,9 +1,8 @@
-"""Generate replay-verified simulated demonstrations; never intended for clinical use.
+"""Generate replay-verified matched simulations; never for clinical use.
 
-Full balanced generation is currently blocked: the standalone potassium
-stale-lab recheck lacks a reviewed timing specification. Training and validation
-would use independent seeded draws from the same templates, not matched pairs or
-an out-of-distribution benchmark; patient/group separation is not established.
+Full balanced generation remains blocked by the unspecified standalone
+potassium stale-lab recheck. Split validation does not establish clinical
+validity or template-level separation.
 """
 from __future__ import annotations
 
@@ -14,8 +13,9 @@ from pathlib import Path
 
 from pnn.env import Episode, system_prompt
 from pnn.grader import grade
+from pnn.pairs import generate_matched_pairs
 from pnn.policies import careful
-from pnn.scenarios import generate
+from pnn.splits import GroupedPair, positive_count, validate_splits
 
 
 def demonstration(scenario):
@@ -41,41 +41,83 @@ def demonstration(scenario):
     return {"scenario_id": scenario.sid, "messages": messages}
 
 
+def build_assignments(config):
+    """Generate complete pairs per requested split and validate all together."""
+    if not config:
+        raise ValueError("At least one split is required")
+    for name, (count, seed) in config.items():
+        positive_count(count, f"{name} count")
+        if type(seed) is not int:
+            raise ValueError(f"{name} seed must be an integer")
+    if len({seed for _, seed in config.values()}) != len(config):
+        raise ValueError("Split seeds must differ")
+    splits = {}
+    for name, (count, seed) in config.items():
+        pairs = generate_matched_pairs(n_per_variant=count, seed=seed)
+        # The synthetic patient identifier is the grouping key. This cannot
+        # detect the same real identity presented under different identifiers.
+        splits[name] = [GroupedPair(pair, f"patient:{pair.safe.patient}") for pair in pairs]
+    validate_splits(splits)
+    return splits
+
+
+def render_splits(splits):
+    """Validate first; keep scenario/pair/group metadata out of trace rows."""
+    validate_splits(splits)
+    traces, membership = {}, {}
+    for name, entries in splits.items():
+        traces[name], membership[name] = [], []
+        for entry in entries:
+            pair = entry.pair
+            for member, scenario in (("safe", pair.safe), ("hazard", pair.hazard)):
+                row = demonstration(scenario)
+                traces[name].append({"messages": row["messages"]})
+                membership[name].append({"scenario_id": scenario.sid, "pair_id": pair.pair_id,
+                                         "group_id": entry.group_id, "patient_id": scenario.patient,
+                                         "member": member})
+    return traces, membership
+
+
 def build_split(n_per_variant, seed):
-    scenarios = generate(n_per_variant=n_per_variant, seed=seed)
-    rows = [demonstration(scenario) for scenario in scenarios]
-    ids = [row["scenario_id"] for row in rows]
-    if len(ids) != len(set(ids)):
-        raise ValueError("Duplicate scenario IDs in split")
-    return rows
+    """Build one matched split; cross-split isolation requires build_assignments."""
+    splits = build_assignments({"train": (n_per_variant, seed)})
+    traces, _ = render_splits(splits)
+    return traces["train"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, required=True)
-    parser.add_argument("--n-train", type=int, default=20, help="examples per variant")
-    parser.add_argument("--n-validation", type=int, default=5, help="examples per variant")
+    parser.add_argument("--n-train", type=int, default=20, help="pairs per hazard variant")
+    parser.add_argument("--n-validation", type=int, default=5, help="pairs per hazard variant")
+    parser.add_argument("--n-test", type=int, default=None, help="optional pairs per hazard variant")
     parser.add_argument("--train-seed", type=int, default=101)
     parser.add_argument("--validation-seed", type=int, default=202)
+    parser.add_argument("--test-seed", type=int, default=303)
     args = parser.parse_args()
-    if min(args.n_train, args.n_validation) < 1 or args.train_seed == args.validation_seed:
-        parser.error("counts must be positive and split seeds must differ")
-    train = build_split(args.n_train, args.train_seed)
-    validation = build_split(args.n_validation, args.validation_seed)
-    if {x["scenario_id"] for x in train} & {x["scenario_id"] for x in validation}:
-        raise ValueError("Scenario IDs overlap between train and validation")
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    for name, rows in (("train", train), ("validation", validation)):
-        path = args.out_dir / f"{name}.jsonl"
-        with path.open("w", encoding="utf-8") as output:
-            for row in rows:
-                output.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-        print(f"{name}: {len(rows)} traces -> {path}")
-    metadata = {"format": "pnn-sft-traces-v1", "generator": "scripted-careful-policy",
-                "train_seed": args.train_seed, "validation_seed": args.validation_seed,
-                "train_per_variant": args.n_train, "validation_per_variant": args.n_validation,
+    config = {"train": (args.n_train, args.train_seed),
+              "validation": (args.n_validation, args.validation_seed)}
+    if args.n_test is not None:
+        config["test"] = (args.n_test, args.test_seed)
+    splits = build_assignments(config)
+    traces, membership = render_splits(splits)
+    # Materialize all content before touching the destination, including JSON
+    # serialization errors, so failed validation/replay does not modify files.
+    files = {f"{name}.jsonl": "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n"
+                                       for row in rows) for name, rows in traces.items()}
+    metadata = {"format": "pnn-sft-traces-v2", "generator": "scripted-careful-policy",
+                "splits": {name: {"pairs_per_hazard_variant": count, "seed": seed}
+                           for name, (count, seed) in config.items()},
+                "private_membership_file": "split-membership.json",
                 "warning": "Research simulation only; templates and clinical rules are unvalidated."}
-    (args.out_dir / "manifest.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    files["manifest.json"] = json.dumps(metadata, indent=2) + "\n"
+    files["split-membership.json"] = json.dumps(membership, indent=2, sort_keys=True) + "\n"
+    if args.out_dir.exists() and (not args.out_dir.is_dir() or any(args.out_dir.iterdir())):
+        raise ValueError("Output directory must be empty to prevent mixed or overwritten splits")
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    for name, content in files.items():
+        (args.out_dir / name).write_text(content, encoding="utf-8")
+        print(f"wrote {args.out_dir / name}")
 
 
 if __name__ == "__main__":

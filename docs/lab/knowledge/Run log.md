@@ -38,6 +38,10 @@ Added an offline regression combining observed, failed and unclassified syntheti
 
 Prepared a [[Clinical review brief|source-linked reviewer packet]] covering task instructions, formulations, missing data and known label conflicts. It records questions for a clinician or pharmacist, not clinical sign-off or approved labels.
 
+## 2026-12-01: scenario identity and split repair
+
+The [[Scenario identity repair]] aligns shared-record and repeated-write IDs for the tested synthetic pairs while preserving sampled non-ID scenario semantics. The [[Split isolation repair]] validates synthetic pair and patient/group assignments before rendering or writing. These targeted checks do not establish clinical validity, real-patient separation or absence of all shortcuts; full balanced export remains blocked on the unreviewed standalone recheck.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.

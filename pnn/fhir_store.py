@@ -38,8 +38,14 @@ class FhirStore:
     def add(self, rtype: str, res: dict[str, Any]) -> dict[str, Any]:
         res = copy.deepcopy(res)
         res.setdefault("resourceType", rtype)
-        if "id" not in res:
+        generated = "id" not in res
+        if generated:
             res["id"] = f"{rtype.lower()}-{self.next_id}"
+        if not isinstance(res["id"], str) or not res["id"]:
+            raise ValueError("Resource ID must be a nonempty string")
+        if any(existing.get("id") == res["id"] for entries in self.resources.values() for existing in entries):
+            raise ValueError("Duplicate resource ID")
+        if generated:
             self.next_id += 1
         self.resources.setdefault(rtype, []).append(res)
         return res
@@ -71,7 +77,10 @@ class FhirStore:
         if "id" in body:
             raise ValueError("Write IDs are assigned by the store")
         json.dumps(body, sort_keys=True, allow_nan=False)
-        res = self.add(rtype, body)
+        # Keep IDs for equivalent writes independent of initial chart size.
+        submitted = copy.deepcopy(body)
+        submitted["id"] = f"{rtype.lower()}-write-{len(self._write_events) + 1}"
+        res = self.add(rtype, submitted)
         event = {"type": rtype, "resource": res}
         self._write_events += (json.dumps(event, sort_keys=True, allow_nan=False),)
         return {"status": "created", "id": res["id"]}
