@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+results.jsonl
+.pytest_cache/
+# private working notes (personal context, rejected ideas) — keep local
+docs/kb.md
