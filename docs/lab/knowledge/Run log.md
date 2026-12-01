@@ -34,6 +34,10 @@ The [[Reward repair]] scores immutable committed-write snapshots, leaves unclass
 
 Added an offline regression combining observed, failed and unclassified synthetic episodes. It checks that each reported rate uses its own known-value denominator and that a known hazard from an unobserved episode remains visible separately; see `test_mixed_outcome_summary_uses_explicit_metric_denominators` in [runner tests](../../../tests/test_runner_repair.py).
 
+## 2026-12-01: clinical review preparation
+
+Prepared a [[Clinical review brief|source-linked reviewer packet]] covering task instructions, formulations, missing data and known label conflicts. It records questions for a clinician or pharmacist, not clinical sign-off or approved labels.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.

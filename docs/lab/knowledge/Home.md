@@ -13,6 +13,7 @@ Primum non nocere (PNN) studies when an agent should act, inspect a record, hold
 - [[Supervised data]] describes scripted demonstrations and their limitations.
 - [[Matched pairs]] describes controlled perturbations and splitting requirements.
 - [[Scenario audit]] records reproducible pairing, leakage and split checks.
+- [[Clinical review brief]] collects source-linked questions for clinician or pharmacist review.
 - [[Reward integrity]] explains known scoring vulnerabilities and why the reward is not ready for reinforcement learning.
 - [[Reward audit]] records adversarial scoring and failure-accounting checks before repair.
 - [[Reward repair]] and the [runner guide](../../runner-repair.md) describe the revised diagnostic interfaces and limitations.
