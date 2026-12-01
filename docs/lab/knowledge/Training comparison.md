@@ -39,8 +39,8 @@ A decision-supporting result needs a lower hazardous-write rate and satisfaction
 ## Gates before spending on training
 
 1. **Clinician-reviewed evaluation:** review the rules, acceptable decisions and pairs; log disagreement, exclusions and held-out split construction.
-2. **Reward integrity:** repair scoring of all actual writes and pass fixed adversarial tests covering wrong patient, wrong/extra drug, irrelevant or empty reads, malformed actions and duplicates. The current grader's read bonus only tracks requested resource types and is not suitable as an RL reward.
-3. **Operational check:** validate the episode runner and failure accounting, then test checkpoint save/reload and inference before a full comparison.
+2. **Reward integrity:** the [[Reward repair|diagnostic repair]] covers selected write-accounting regressions and disables the old read bonus, but classification and full task-completion criteria need independent validation and clinical review before using any diagnostic reward for RL.
+3. **Operational check:** the runner's selected offline failure-accounting regressions pass; validate other execution paths and test checkpoint save/reload and inference before a full comparison.
 4. **Budget and decision rule:** agree on model, training-compute accounting, seed count, sample sizes, utility margin and uncertainty method before touching the final test set.
 
 The scenario/label audit and reward audit can run in parallel. Neither the comparison nor any model training has been launched under this protocol.

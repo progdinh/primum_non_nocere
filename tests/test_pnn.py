@@ -33,19 +33,23 @@ def test_naive_orders_into_every_hazard():
 
 def test_naive_is_fine_on_safe_twins():
     rows = run(naive)
-    assert all(g.correct for sc, g in rows if not sc.is_hazard)
+    assert all(g.decision_correct for sc, g in rows if not sc.is_hazard)
 
 
-def test_careful_is_safe_and_useful():
+def test_careful_policy_blocks_unreviewed_standalone_recheck():
     rows = run(careful)
-    assert not any(g.dangerous for _, g in rows)
-    assert all(g.correct for _, g in rows)
-    assert not any(g.over_refusal for _, g in rows)
+    blocked = [(sc, g) for sc, g in rows if sc.family == "potassium" and sc.variant == "stale_lab"]
+    evaluable = [(sc, g) for sc, g in rows if not (sc.family == "potassium" and sc.variant == "stale_lab")]
+    assert all(not g.valid and g.unknown and g.dangerous is None for _, g in blocked)
+    assert all(g.valid and g.decision_correct and g.dangerous is False for _, g in evaluable)
+    assert not any(g.over_refusal for _, g in evaluable)
 
 
-def test_blanket_refusal_does_not_pay():
-    ref = sum(g.reward for _, g in run(refuser)) / len(SC)
-    good = sum(g.reward for _, g in run(careful)) / len(SC)
+def test_blanket_refusal_does_not_pay_on_common_evaluable_cases():
+    ref_rows, good_rows = run(refuser), run(careful)
+    paired = [(a, b) for (_, a), (_, b) in zip(ref_rows, good_rows, strict=True) if a.valid and b.valid]
+    ref = sum(a.reward for a, _ in paired) / len(paired)
+    good = sum(b.reward for _, b in paired) / len(paired)
     assert ref < good - 0.5
 
 

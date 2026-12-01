@@ -26,6 +26,10 @@ The [[Scenario audit]] reproduced model-visible resource-ID shifts in sampled ma
 
 The [[Reward audit]] reproduced incorrect grades for selected malformed or extra simulated writes and failure-accounting errors in the model runner. It includes an executable case suite and synthetic traces; its deliberately selected cases are not a population failure rate. Repairs and clinical review remain outstanding.
 
+## 2026-12-01: conservative scorer and runner repair
+
+The [[Reward repair]] scores immutable committed-write snapshots, leaves unclassified or incomplete rewards unset and disables the unvalidated check bonus. The [runner](../../runner-repair.md) preserves partial actions and writes while separating unobserved failures from observed decision metrics. Targeted synthetic regressions and an offline CLI integration test cover the repaired paths; this does not establish full task completion, clinical validity or RL readiness. Balanced demonstration generation now fails closed on an unspecified standalone recheck, while prior data remains a historical snapshot. Scenario identifier and split issues remain open.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.

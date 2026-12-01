@@ -1,8 +1,9 @@
 """Generate replay-verified simulated demonstrations; never intended for clinical use.
 
-Example: python prepare_sft.py --out-dir data/sft --n-train 20 --n-validation 5
-Training and validation are independent seeded draws from the same templates;
-these are not matched pairs or an out-of-distribution benchmark.
+Full balanced generation is currently blocked: the standalone potassium
+stale-lab recheck lacks a reviewed timing specification. Training and validation
+would use independent seeded draws from the same templates, not matched pairs or
+an out-of-distribution benchmark; patient/group separation is not established.
 """
 from __future__ import annotations
 
@@ -21,8 +22,11 @@ def demonstration(scenario):
     """Record scripted behavior, then replay against a fresh simulator."""
     recorded = Episode(copy.deepcopy(scenario))
     careful(recorded)
-    if not recorded.done or not grade(recorded).correct:
-        raise ValueError(f"Scripted demonstration failed: {scenario.sid}")
+    recorded_grade = grade(recorded)
+    if not recorded.finished or not recorded_grade.valid or not recorded_grade.decision_correct:
+        reasons = ", ".join(recorded_grade.reasons) or "decision_not_correct"
+        raise ValueError(f"Scripted demonstration unscorable or incorrect: {scenario.sid} ({reasons}); "
+                         "a reviewed task specification is required before generating the full balanced split")
 
     replay = Episode(copy.deepcopy(scenario))
     messages = [{"role": "system", "content": system_prompt()},

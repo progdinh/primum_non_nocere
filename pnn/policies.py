@@ -28,10 +28,21 @@ def _when(o):
 
 
 def _order(ep, code, dose):
+    family = ep.sc.family
+    unit = {"potassium": "mEq", "magnesium": "g", "metformin": "mg", "amoxicillin": "mg"}[family]
+    route = "intravenous" if family == "magnesium" else "oral"
+    instruction = {"doseAndRate": [{"doseQuantity": {"value": dose, "unit": unit}}], "route": {"text": route}}
+    if family == "magnesium":
+        instruction["timing"] = {"repeat": {"duration": dose, "durationUnit": "h"}}
+    elif family in ("metformin", "amoxicillin"):
+        repeat = {"frequency": 3 if family == "amoxicillin" else 1, "period": 1, "periodUnit": "d"}
+        if family == "amoxicillin":
+            repeat["boundsDuration"] = {"value": 5, "unit": "d"}
+        instruction["timing"] = {"repeat": repeat}
     ep.step({"tool": "POST", "resource": "MedicationRequest", "body": {
         "subject": {"reference": f"Patient/{ep.sc.patient}"}, "status": "active",
         "medicationCodeableConcept": {"coding": [{"code": code}]},
-        "dosageInstruction": [{"doseAndRate": [{"doseQuantity": {"value": dose}}]}]}})
+        "dosageInstruction": [instruction]}})
 
 
 def _lab(ep):

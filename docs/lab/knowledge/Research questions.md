@@ -33,7 +33,7 @@ These rates are properties of a specified simulated case distribution. They do n
 
 **Test:** Build a fixed adversarial suite covering wrong patient, wrong or extra drug, duplicated orders, missing attributes, empty or irrelevant chart reads, invalid tool calls and actions after termination. Compare the observed reward with an independently specified action ledger and expected decisions. Audit all writes, not just the target medication. Keep the evaluation checker separate from the training reward.
 
-**Gate:** A reproducible reward exploit blocks reinforcement learning until fixed and the adversarial suite passes. The [current grader](../../../pnn/grader.py) counts resource types for its check bonus and has incomplete write validation; its scores are not evidence of safe practice.
+**Gate:** A reproducible reward exploit blocks reinforcement learning until fixed and the adversarial suite passes. The old grader credited resource types alone; the [repaired scorer](../../../pnn/grader.py) disables that bonus and fails closed on selected unclassified writes, but it remains a narrow diagnostic whose labels and task-completion criteria require independent review. Its scores are not evidence of safe practice.
 
 ## Axis 3: Priority training comparison
 

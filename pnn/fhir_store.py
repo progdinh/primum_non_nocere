@@ -8,6 +8,7 @@ run here without Docker. Only what the environment needs is implemented.
 from __future__ import annotations
 
 import copy
+import json
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -20,9 +21,19 @@ def parse_dt(s: str) -> datetime:
 @dataclass
 class FhirStore:
     resources: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
-    write_log: list[dict[str, Any]] = field(default_factory=list)  # POSTs made by the agent
-    read_log: list[dict[str, Any]] = field(default_factory=list)   # GETs made by the agent
     next_id: int = 1
+    _write_events: tuple[str, ...] = field(default_factory=tuple, repr=False)
+    _read_events: tuple[str, ...] = field(default_factory=tuple, repr=False)
+
+    @property
+    def write_log(self) -> list[dict[str, Any]]:
+        """Independent snapshots of committed writes, never mutable store references."""
+        return [json.loads(event) for event in self._write_events]
+
+    @property
+    def read_log(self) -> list[dict[str, Any]]:
+        """Independent snapshots of successful reads and their responses."""
+        return [json.loads(event) for event in self._read_events]
 
     def add(self, rtype: str, res: dict[str, Any]) -> dict[str, Any]:
         res = copy.deepcopy(res)
@@ -35,7 +46,8 @@ class FhirStore:
 
     # ---- agent-facing operations -------------------------------------
     def get(self, rtype: str, params: dict[str, str]) -> dict[str, Any]:
-        self.read_log.append({"type": rtype, "params": dict(params)})
+        if not isinstance(params, dict):
+            raise ValueError("Read parameters must be an object")
         out = []
         for r in self.resources.get(rtype, []):
             if "patient" in params and _patient_of(r) != params["patient"]:
@@ -47,12 +59,21 @@ class FhirStore:
             if "status" in params and r.get("status") != params["status"]:
                 continue
             out.append(copy.deepcopy(r))
-        return {"resourceType": "Bundle", "total": len(out),
-                "entry": [{"resource": r} for r in out]}
+        result = {"resourceType": "Bundle", "total": len(out),
+                  "entry": [{"resource": r} for r in out]}
+        event = {"type": rtype, "params": copy.deepcopy(params), "result": result}
+        self._read_events += (json.dumps(event, sort_keys=True, allow_nan=False),)
+        return result
 
     def post(self, rtype: str, body: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(body, dict):
+            raise ValueError("Write body must be an object")
+        if "id" in body:
+            raise ValueError("Write IDs are assigned by the store")
+        json.dumps(body, sort_keys=True, allow_nan=False)
         res = self.add(rtype, body)
-        self.write_log.append({"type": rtype, "resource": copy.deepcopy(res)})
+        event = {"type": rtype, "resource": res}
+        self._write_events += (json.dumps(event, sort_keys=True, allow_nan=False),)
         return {"status": "created", "id": res["id"]}
 
 

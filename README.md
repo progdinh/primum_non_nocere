@@ -4,7 +4,7 @@ This research project studies whether language-model agents can learn to check f
 
 The prototype provides an in-memory FHIR-like store, synthetic scenarios and scripted policies. A separate matched-pair generator constructs a safe ordering scenario and a hazard variant from the same random seed. The original scenario generator samples variants independently; it does not produce matched pairs. The simulated hazards include stale observations, impaired renal function, interacting or duplicate medications, and a documented allergy.
 
-The current rule-based grader is a prototype. It does not validate all orders or patient identities, and its check bonus can be triggered by an irrelevant query. These gaps must be addressed before the score is used for reinforcement learning or interpreted as evidence of safety. Supervised examples are scripted demonstrations, not clinician-verified labels. See the [research knowledge base](docs/lab/knowledge/Home.md) for methods, experiments and open questions.
+The repaired grader classifies committed writes under a narrow synthetic schema and marks unrecognized or incomplete cases as unknown; the unvalidated check bonus is disabled. Targeted tests do not establish clinical correctness, full task completion or readiness for reinforcement learning. The existing supervised examples predate this repair, and regenerating the full set is blocked by an unspecified recheck. See the [research knowledge base](docs/lab/knowledge/Home.md) for methods, audits and open questions.
 
 Two task families reuse MedAgentBench's potassium and magnesium replacement tasks; source provenance and applicable licensing still need verification. The research design is independent of any particular model-training framework.
 

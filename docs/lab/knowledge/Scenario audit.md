@@ -2,7 +2,9 @@
 
 [[Home|Home]] · [[Training comparison]] · [[Matched pairs]] · [[Reward integrity]]
 
-**Decision: not ready for the proposed training comparison.** This audit checks synthetic software behavior, not whether simulated actions, thresholds or labels are medically correct. Clinical review, independent reward validation, split construction, and evaluation-runner validation remain gates. The audit deliberately does not run a model, change the grader, or claim clinician review.
+**Historical scope:** This audit records the synthetic software behavior at commit `cad1277c37626b684c58eb30cc05f27003360a5f`. Later scorer and runner changes do not change those observations; the standalone recheck now blocks balanced SFT generation before the historical collision check can complete. Reproduce this note from the pinned revision, and see [[Reward repair]] for subsequent changes.
+
+**Decision: not ready for the proposed training comparison.** The audit does not establish whether simulated actions, thresholds or labels are medically correct. Clinical review, independent reward validation, split construction, and evaluation-runner validation remain gates. The audit did not run a model or claim clinician review.
 
 ## What was traced
 
@@ -20,14 +22,16 @@ The comparison protocol requires held-out splits by pair and patient/group and n
 
 ## Reproduction and scope
 
-Run from the repository root:
+From the repository root, extract the pinned source to a fresh temporary directory and run the audit there:
 
 ```bash
-python -m pytest -q tests
-python audits/scenario_audit.py
+tmp=$(mktemp -d)
+git archive cad1277c37626b684c58eb30cc05f27003360a5f | tar -x -C "$tmp"
+(cd "$tmp" && python -m pytest -q tests && python audits/scenario_audit.py)
+rm -rf "$tmp"
 ```
 
-To also publish the computed diagnostic rows to this Qualia workspace, use `python audits/scenario_audit.py --record-evidence`; the [diagnostic](../../../audits/scenario_audit.py) does not need that optional integration to run locally. It prints JSON including minimal synthetic examples. The following isolated command displays the target-observation shortcut without running the other checks:
+The historical [diagnostic](../../../audits/scenario_audit.py) prints JSON including minimal synthetic examples; its `--record-evidence` option requires a Qualia environment. The following isolated command, run inside the same extracted historical revision, displays the target-observation shortcut without running the other checks:
 
 ```bash
 python -c 'from pnn.pairs import generate_matched_pairs; p=next(p for p in generate_matched_pairs(1,42) if p.family=="potassium" and p.hazard_variant=="renal"); print([s.store.get("Observation",{"patient":s.patient,"code":"K"})["entry"][0]["resource"]["id"] for s in (p.safe,p.hazard)])'
