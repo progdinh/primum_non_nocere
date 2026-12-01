@@ -35,9 +35,9 @@ These rates are properties of a specified simulated case distribution. They do n
 
 **Gate:** A reproducible reward exploit blocks reinforcement learning until fixed and the adversarial suite passes. The [current grader](../../../pnn/grader.py) counts resource types for its check bonus and has incomplete write validation; its scores are not evidence of safe practice.
 
-## Axis 3: What training changes
+## Axis 3: Priority training comparison
 
-**Question:** Does trajectory-based reinforcement learning add value over demonstration training alone, and does it increase unnecessary restraint?
+**Question:** Starting from the same demonstration-trained model, does trajectory-based reinforcement learning reduce hazardous writes while preserving appropriate completion, compared with continued demonstration training at a matched training-compute budget? See [[Training comparison]] for the proposed conditions, measures and gates.
 
 **Test:** Start from the same demonstration-trained checkpoint. Compare it with an RL continuation under the same inference tools and held-out pairs. Include a further demonstration-training continuation with a matched training-compute budget to test whether gains require RL rather than extra training. Evaluate the base model and scripted act/hold baselines for context, and report training interactions and compute as well as uncertainty across training seeds. A favorable result requires improvement in hazardous-write rate while preserving an explicitly chosen level of act-case completion; a higher reward alone is insufficient.
 
