@@ -7,6 +7,7 @@ Primum non nocere (PNN) studies when an agent should act, inspect a record, hold
 ## Notes
 
 - [[Project scope]] explains the research question, boundaries and evidence hierarchy.
+- [[Research questions]] proposes testable hypotheses, comparisons, metrics and research gates.
 - [[Simulation and scenarios]] describes the mock chart, tasks and available actions.
 - [[Supervised data]] describes scripted demonstrations and their limitations.
 - [[Matched pairs]] describes controlled perturbations and splitting requirements.

@@ -10,6 +10,10 @@
 - Earlier lab records and [[sources/original-kb|original background]] contain proposed research claims, reported scripted-policy figures and competition-era plans. They are retained for context, not promoted here to verified model results. Ordinary generated variants are not paired evaluations.
 - A framework-specific GPU smoke was cancelled before an outcome was reported. No completed training run, checkpoint verification, model inference or held-out performance is asserted here.
 
+## 2026-12-01: proposed research questions
+
+Drafted [[Research questions|a framework-independent research agenda]] covering scenario and label validity, reward integrity, training comparisons, checking behavior and transfer. The questions and gates are proposals; the safety–utility threshold, review scope and compute budget remain undecided. No experiment was launched.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.
