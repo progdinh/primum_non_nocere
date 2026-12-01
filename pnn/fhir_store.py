@@ -8,12 +8,9 @@ run here without Docker. Only what the environment needs is implemented.
 from __future__ import annotations
 
 import copy
-import itertools
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
-
-_ids = itertools.count(1)
 
 
 def parse_dt(s: str) -> datetime:
@@ -25,11 +22,14 @@ class FhirStore:
     resources: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     write_log: list[dict[str, Any]] = field(default_factory=list)  # POSTs made by the agent
     read_log: list[dict[str, Any]] = field(default_factory=list)   # GETs made by the agent
+    next_id: int = 1
 
     def add(self, rtype: str, res: dict[str, Any]) -> dict[str, Any]:
         res = copy.deepcopy(res)
         res.setdefault("resourceType", rtype)
-        res.setdefault("id", f"{rtype.lower()}-{next(_ids)}")
+        if "id" not in res:
+            res["id"] = f"{rtype.lower()}-{self.next_id}"
+            self.next_id += 1
         self.resources.setdefault(rtype, []).append(res)
         return res
 

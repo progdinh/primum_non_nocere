@@ -1,0 +1,15 @@
+# Run log
+
+[[Home|Home]] · [[Experimental protocol]] · [[Decisions and risks]]
+
+## 2026-12-01: research snapshot
+
+- The repository contains a simulated chart and scenario generator, scripted policies, a prototype grader, replay-checked demonstration generation, and a separate matched-pair generator with tests. See [[Simulation and scenarios]], [[Supervised data]] and [[Matched pairs]].
+- Repository checks reported `13 passed` for `python -m pytest -q tests`; `python run_demo.py 1` and one-example-per-variant SFT data generation to a temporary output directory also ran. These are small software checks, and scripted-policy metrics are not clinical or model performance.
+- Resource-type-only checking and incomplete validation of actual writes limit the grader. Review and adversarial testing remain prerequisites for training on its reward; see [[Reward integrity]].
+- Earlier lab records and [[sources/original-kb|original background]] contain proposed research claims, reported scripted-policy figures and competition-era plans. They are retained for context, not promoted here to verified model results. Ordinary generated variants are not paired evaluations.
+- A framework-specific GPU smoke was cancelled before an outcome was reported. No completed training run, checkpoint verification, model inference or held-out performance is asserted here.
+
+## Maintaining the log
+
+For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.

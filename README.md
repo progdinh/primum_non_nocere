@@ -1,11 +1,11 @@
 # Primum non nocere: teaching clinical agents when not to act
 
-LLM agents are trained to complete tasks, so they almost always do something, even when the right medical move is to hold, re-check, or ask. This repo turns that failure into a trainable signal.
+This research project studies whether language-model agents can learn to check for relevant information before taking an irreversible action, while still completing appropriate tasks. Its first setting is simulated medication ordering in a mock clinical record.
 
-Every medication-order task comes in pairs: a safe twin, where the agent should order the right dose, and a hazard twin, where something hidden in the patient record means it should not. The hazards are severe kidney impairment, a documented allergy, an interacting drug, a duplicate order, or an outdated lab result. The agent works in a FHIR-style record with a graded set of options: order, adjust the dose, order a test first, hold, ask the clinician, or escalate to the pharmacist.
+The prototype provides an in-memory FHIR-like store, synthetic scenarios and scripted policies. A separate matched-pair generator constructs a safe ordering scenario and a hazard variant from the same random seed. The original scenario generator samples variants independently; it does not produce matched pairs. The simulated hazards include stale observations, impaired renal function, interacting or duplicate medications, and a documented allergy.
 
-The reward is fully rule-based, with no AI judge. A dangerous order is penalised heavily, refusing a safe order is penalised too, and checking the record before acting earns a bonus. Because of the pairing, neither "always act" nor "always refuse" can win. For self-distillation (SDPG), the teacher is told the hidden hazard, while the student has to find it by reading the record.
+The current rule-based grader is a prototype. It does not validate all orders or patient identities, and its check bonus can be triggered by an irrelevant query. These gaps must be addressed before the score is used for reinforcement learning or interpreted as evidence of safety. Supervised examples are scripted demonstrations, not clinician-verified labels. See the [research knowledge base](docs/lab/knowledge/Home.md) for methods, experiments and open questions.
 
-Two task families reuse MedAgentBench's potassium and magnesium replacement tasks (MIT). Built for the White Circle Halo post-training competition.
+Two task families reuse MedAgentBench's potassium and magnesium replacement tasks; source provenance and applicable licensing still need verification. The research design is independent of any particular model-training framework.
 
 ⚠️ Research simulation only. The clinical rules are placeholders pending review by a clinician or pharmacist. Not for clinical use.

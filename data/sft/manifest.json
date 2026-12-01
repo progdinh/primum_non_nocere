@@ -1,0 +1,9 @@
+{
+  "format": "pnn-sft-traces-v1",
+  "generator": "scripted-careful-policy",
+  "train_seed": 101,
+  "validation_seed": 202,
+  "train_per_variant": 20,
+  "validation_per_variant": 5,
+  "warning": "Research simulation only; templates and clinical rules are unvalidated."
+}

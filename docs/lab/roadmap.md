@@ -1,4 +1,7 @@
-# Roadmap (Dec 1–10; submission must run by Dec 10)
+# Roadmap (historical competition plan)
+
+This is the earlier competition-oriented plan, retained as project history. Current work treats PNN as a framework-independent research project; see [the knowledge base](knowledge/Home.md) for its current scope and unresolved research gates.
+
 | Day | Stage | Status |
 |---|---|---|
 | D1 Dec 1 | Lab setup; fix runner; baselines on 2–3 models; pick base + Halo track | in progress |
