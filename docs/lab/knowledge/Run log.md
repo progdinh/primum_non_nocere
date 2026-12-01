@@ -22,6 +22,10 @@ Prioritized [[Training comparison|RL versus continued demonstrations]] from a sh
 
 The [[Scenario audit]] reproduced model-visible resource-ID shifts in sampled matched pairs and a synthetic patient-ID alias accepted across SFT splits. It also checked normalized pair perturbations, deterministic replay and input-boundary risks; its proposed repairs have not been applied and clinical validity remains unreviewed.
 
+## 2026-12-01: reward and evaluation audit
+
+The [[Reward audit]] reproduced incorrect grades for selected malformed or extra simulated writes and failure-accounting errors in the model runner. It includes an executable case suite and synthetic traces; its deliberately selected cases are not a population failure rate. Repairs and clinical review remain outstanding.
+
 ## Maintaining the log
 
 For each substantive run, add a dated entry with the code and data revision, commands, dataset and split, environment, seed, hardware and cost when applicable, outcome or failure, artifact paths, verification performed, metrics with denominators, and remaining limitations. State clearly whether a result is a proposal, software check, scripted baseline or model evaluation. Update topical notes if later work supersedes a claim; retain dated history. Link to repository files with relative paths. Do not include credentials, model weights, caches or privileged trajectories in this vault.
