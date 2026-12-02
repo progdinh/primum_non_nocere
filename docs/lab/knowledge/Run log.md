@@ -7,7 +7,7 @@
 - The repository contains a simulated chart and scenario generator, scripted policies, a prototype grader, replay-checked demonstration generation, and a separate matched-pair generator with tests. See [[Simulation and scenarios]], [[Supervised data]] and [[Matched pairs]].
 - Repository checks reported `13 passed` for `python -m pytest -q tests`; `python run_demo.py 1` and one-example-per-variant SFT data generation to a temporary output directory also ran. These are small software checks, and scripted-policy metrics are not clinical or model performance.
 - Resource-type-only checking and incomplete validation of actual writes limit the grader. Review and adversarial testing remain prerequisites for training on its reward; see [[Reward integrity]].
-- Earlier lab records and [[sources/original-kb|original background]] contain proposed research claims, reported scripted-policy figures and competition-era plans. They are retained for context, not promoted here to verified model results. Ordinary generated variants are not paired evaluations.
+- Earlier lab records and earlier private background notes contain proposed research claims, reported scripted-policy figures and competition-era plans. They are retained for context, not promoted here to verified model results. Ordinary generated variants are not paired evaluations.
 - A framework-specific GPU smoke was cancelled before an outcome was reported. No completed training run, checkpoint verification, model inference or held-out performance is asserted here.
 
 ## 2026-12-01: proposed research questions

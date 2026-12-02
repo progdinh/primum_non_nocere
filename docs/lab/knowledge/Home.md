@@ -22,6 +22,6 @@ Primum non nocere (PNN) studies when an agent should act, inspect a record, hold
 - [[Experimental protocol]] separates completed checks from proposed experiments.
 - [[Decisions and risks]] records current choices and unresolved gates.
 - [[Run log]] provides a dated snapshot and update instructions.
-- [[sources/original-kb|Original background]] is an exact, user-approved historical copy containing personal background and inherited claims. Review it before public release. Its contents have not all been verified.
+- The earlier competition-era background notes are kept privately by the project owner and are not part of this repository. Claims inherited from them are unverified.
 
 Repository links are relative to each note and assume this `docs/lab/knowledge` directory remains in the repository. Obsidian-style wiki links connect the notes without requiring plugins. The existing [lab records](../experiments.md) remain unchanged and contain historical competition-era plans and results; check their dates and provenance before relying on them.

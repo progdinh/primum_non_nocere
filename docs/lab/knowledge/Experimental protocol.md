@@ -16,4 +16,4 @@ A prior framework-specific GPU smoke was cancelled before a reported outcome. It
 4. Compare scripted task-following, cautious and always-escalate policies under the same cases. Evaluate any base and trained models on the same held-out cases, with predefined seed policy, budget and selection criteria.
 5. Verify data provenance, label visibility, model input rendering and checkpoint reload. Do not repeatedly tune against the final holdout.
 
-[[sources/original-kb|Original background]] suggests risk-control methods and privileged-information training. These are hypotheses or plans; the assumptions, calibration data, integration and guarantees have not been established here.
+Earlier private background notes suggests risk-control methods and privileged-information training. These are hypotheses or plans; the assumptions, calibration data, integration and guarantees have not been established here.

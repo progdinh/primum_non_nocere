@@ -15,6 +15,6 @@ Scripted demonstrations are a reproducible starting point rather than expert lab
 - **Evaluation:** build a pair-aware runner, check patient/group separation, add held-out templates or conditions and distinguish action success from inappropriate restraint.
 - **Leakage:** exclude variant-revealing identifiers, labels and privileged hints from model-facing inputs and logs used for inference.
 - **Reproducibility:** record data and code revisions, seeds, runtime, exclusions, commands and exact evaluation populations. Verify any trained checkpoint independently before claiming it works.
-- **Privacy and rights:** the user approved inclusion of the historical background, which contains personal information. Review it and verify the licenses and provenance of task material and any models or datasets before release.
+- **Privacy and rights:** the historical background notes contain personal information and are kept out of the repository. Verify the licenses and provenance of task material and any models or datasets before release.
 
 Earlier lab files remain as historical records and include competition-era plans, hypotheses and open questions; they are not necessarily the current roadmap. See [[Run log]] for dated updates.
